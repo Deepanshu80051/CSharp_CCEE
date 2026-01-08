@@ -2844,3 +2844,142 @@ Default is unchecked in C#
 finally does NOT run: Environment.Exit(), power failure, infinite loop
 throw ex; resets stack trace
 ```
+
+### Anonymous Types - Key Points
+```
+Basic Syntax:
+csharpvar person = new { Name = "John", Age = 25 };
+// person.Name, person.Age (read-only)
+Declared using var keyword (MUST use var)
+Cannot use new { } without var
+Cannot implement interfaces or inherit
+```
+### Extension Methods - Key Points
+```
+Must be in STATIC class
+First parameter has this keyword
+Method must be STATIC
+Cannot override existing methods
+this parameter cannot be ref/out
+```
+### Partial Classes & Methods
+```
+partial class MyClass { void Method1() {} }
+partial class MyClass
+{
+    partial void OnSomething(); // Declaration
+    partial void OnSomething() { /* Implementation */ }
+}
+All parts must have partial keyword
+Partial methods: must return void
+
+```
+### What is LINQ:
+```
+Language Integrated Query
+Query collections using SQL-like syntax
+Works with IEnumerable<T>
+Two syntaxes: Query syntax & Method syntax
+Must import System.Linq namespace
+
+Tricky MCQ Points:
+
+First() throws exception if empty, FirstOrDefault() returns default
+Single() throws if 0 or 2+ elements
+SelectMany flattens nested collections
+Aggregate is like Reduce in other languages
+ToList() / ToArray() forces immediate execution
+AsEnumerable() vs AsQueryable()
+Query syntax requires from and select
+```
+### PLINQ (Parallel LINQ) - Key Points
+```
+Call AsParallel() on source
+```
+### Dynamic Assembly Loading
+Methods:
+```
+Assembly.Load(name) → From GAC or app directory
+Assembly.LoadFrom(path) → From specific path
+Assembly.LoadFile(fullPath) → From full path
+```
+### File I/O & Streams - Key Points
+Drives, Directories, Files:
+```
+// Drives
+DriveInfo[] drives = DriveInfo.GetDrives();
+
+// Directories
+Directory.CreateDirectory("path");
+Directory.Exists("path");
+Directory.Delete("path", recursive);
+string[] files = Directory.GetFiles("path");
+
+// Files
+File.Exists("path");
+File.Copy("source", "dest");
+File.Move("source", "dest");
+File.Delete("path");
+```
+Reading Files:
+```
+csharp// All at once
+string text = File.ReadAllText("file.txt");
+string[] lines = File.ReadAllLines("file.txt");
+
+// Using StreamReader
+using (StreamReader sr = new StreamReader("file.txt"))
+{
+    string line = sr.ReadLine();
+}
+```
+Writing Files:
+```
+csharp// All at once
+File.WriteAllText("file.txt", "content");
+File.WriteAllLines("file.txt", lines);
+
+// Using StreamWriter
+using (StreamWriter sw = new StreamWriter("file.txt"))
+{
+    sw.WriteLine("line");
+}
+```
+Tricky MCQ Points:
+```
+File vs FileInfo: static methods vs instance
+Directory vs DirectoryInfo: static vs instance
+StreamReader/Writer must be disposed (use using)
+FileMode: Create, Open, Append, Truncate
+FileAccess: Read, Write, ReadWrite
+FileShare: None, Read, Write, ReadWrite
+Path class for path manipulation: Path.Combine(), Path.GetExtension()
+BinaryReader/Writer for binary files
+FileStream for low-level access
+Use using statement to ensure file closure
+IOException for file errors
+```
+## Threading
+
+```
+ThreadStart (No Parameters):
+csharpThread t = new Thread(new ThreadStart(Method));
+t.Start();
+ParameterizedThreadStart (With Parameter):
+csharpThread t = new Thread(new ParameterizedThreadStart(Method));
+t.Start(parameter); // object type
+```
+Tricky MCQ Points:
+```
+Thread must call Start() to begin
+Join() waits for thread to complete
+IsAlive checks if thread is running
+Priority: Lowest, BelowNormal, Normal, AboveNormal, Highest
+Thread.Sleep(ms) pauses current thread
+Thread.CurrentThread gets current thread
+Foreground vs Background threads
+Background threads don't prevent app exit
+Abort() is deprecated (dangerous)
+ParameterizedThreadStart takes only one object parameter
+Default max threads: 25 per CPU   
+```
